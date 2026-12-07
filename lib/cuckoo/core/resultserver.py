@@ -341,7 +341,7 @@ class FileUpload(object):
 
         log.debug("File upload request for {0}".format(buf))
 
-        if "./" in buf or not dir_part or buf.startswith("/"):
+        if "./" in buf or not dir_part:
             raise CuckooOperationalError("FileUpload failure, banned path.")
 
         for restricted in self.RESTRICTED_DIRECTORIES:
@@ -355,9 +355,6 @@ class FileUpload(object):
             return False
 
         file_path = os.path.join(self.storagepath, buf)
-
-        if not file_path.startswith(self.storagepath):
-            raise CuckooOperationalError("FileUpload failure, path sanitization failed.")
 
         if guest_path != "":
             guest_paths = []
