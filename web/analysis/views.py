@@ -1304,15 +1304,7 @@ def comments(request, task_id):
             curcomments = list()
         buf = dict()
         buf["Timestamp"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        escape_map = {
-            '&' : "&amp;",
-            '\"' : "&quot;",
-            '\'' : "&apos;",
-            '<' : "&lt;",
-            '>' : "&gt;",
-            '\n' : "<br />",
-            }
-        buf["Data"] = "".join(escape_map.get(thechar, thechar) for thechar in comment)
+        buf["Data"] = comment
         # status can be posted/removed
         buf["Status"] = "posted"
         curcomments.insert(0, buf)
